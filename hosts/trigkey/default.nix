@@ -4,26 +4,24 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/nixos/core
-    ../../modules/nixos/core/network-common.nix
-    ../../modules/nixos/core/network-server.nix
-    ../../modules/nixos/desktop/stylix.nix
-    ../../modules/nixos/services/openssh.nix
-    ../../modules/nixos/services/adguard.nix
-    ../../modules/nixos/services/docker.nix
-    ../../modules/nixos/services/minecraft.nix
-    ../../modules/nixos/services/playit.nix
-    ../../modules/nixos/services/netdata.nix
-    ../../modules/nixos/services/homepage.nix
-    ../../modules/nixos/services/nginx.nix
+    ../../modules/nixos/server/network.nix
+    ../../modules/nixos/server/services/openssh.nix
+    ../../modules/nixos/server/services/adguard.nix
+    ../../modules/nixos/server/services/beszel.nix
+    ../../modules/nixos/server/services/uptime-kuma.nix
+    ../../modules/nixos/server/services/homepage.nix
+    ../../modules/nixos/server/services/podman.nix
+    ../../modules/nixos/server/services/samba.nix
+    ../../modules/nixos/server/services/playit.nix
+    ../../modules/nixos/server/services/minecraft.nix
   ];
 
-  # Host
   networking.hostName = "trigkey";
 
-  # Server Specific Services
-  services.getty.autologinUser = "ya";
+  # 新規サーバー準備までオフ
+  myOS.services.minecraft.enable = false;
 
-  # System Packages
+  services.getty.autologinUser = "ya";
   environment.systemPackages = [ ];
 
   # DO NOT CHANGE

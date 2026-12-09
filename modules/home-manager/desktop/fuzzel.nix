@@ -1,19 +1,32 @@
 { pkgs, ... }:
 let
   terminal = "${pkgs.foot}/bin/footclient";
+
+  powerMenu = pkgs.writeShellScriptBin "power-menu" ''
+    CHOICE=$(printf "󰌾  Lock\n󰤄  Sleep\n󰍃  Logout\n󰜉  Reboot\n⏻  Shutdown" | ${pkgs.fuzzel}/bin/fuzzel --dmenu --prompt="Power > " --lines=5 --width=22)
+
+    case "$CHOICE" in
+      *Lock)     ${pkgs.hyprlock}/bin/hyprlock ;;
+      *Sleep)    systemctl suspend ;;
+      *Logout)   ${pkgs.hyprland}/bin/hyprctl dispatch exit ;;
+      *Reboot)   systemctl reboot ;;
+      *Shutdown) systemctl poweroff ;;
+    esac
+  '';
 in
 {
   programs.fuzzel = {
     enable = true;
     settings = {
       main = {
-        terminal = terminal;
+        inherit terminal;
         width = 40;
       };
     };
   };
 
   home.packages = [
+    powerMenu
     (pkgs.makeDesktopItem {
       name = "classroom";
       desktopName = "Classroom";
@@ -71,5 +84,4 @@ in
       categories = [ "Education" ];
     })
   ];
-
 }

@@ -1,9 +1,14 @@
 { pkgs, ... }:
 
 {
+  imports = [
+    ./helix-lsp.nix
+  ];
+
   home.packages = [
-    # pkgs.vscode
     pkgs.gcc
     pkgs.cargo
+    pkgs.yt-dlp
+    pkgs.ffmpeg
   ];
 }

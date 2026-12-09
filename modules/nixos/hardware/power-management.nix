@@ -67,8 +67,6 @@
 
   environment.systemPackages = [
     pkgs.powertop
-    pkgs.wlogout
-    pkgs.swayidle
   ];
 
   # fileSystems."/boot" = {

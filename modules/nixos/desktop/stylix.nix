@@ -4,8 +4,6 @@ let
 in
 
 {
-  environment.systemPackages = [ (pkgs.awww or pkgs.swww) ];
-
   stylix = {
     enable = true;
 
@@ -53,11 +51,6 @@ in
     };
 
   };
-
-  # environment.sessionVariables = {
-  #   GDK_SCALE = "1";
-  #   GDK_DPI_SCALE = "1.0";
-  # };
 
   stylix.enableReleaseChecks = false;
 

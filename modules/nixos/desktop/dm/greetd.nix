@@ -2,16 +2,11 @@
 let
   sessionDir = pkgs.linkFarm "wayland-sessions" [
     {
-      name = "niri.desktop";
-      path = "${pkgs.niri}/share/wayland-sessions/niri.desktop";
-    }
-    {
       name = "hyprland.desktop";
       path = "${pkgs.hyprland}/share/wayland-sessions/hyprland.desktop";
     }
   ];
 in
-
 {
   services.greetd = {
     enable = true;
@@ -24,7 +19,6 @@ in
   };
 
   services.displayManager.sessionPackages = [
-    pkgs.niri
     pkgs.hyprland
   ];
 
@@ -39,5 +33,4 @@ in
     TTYVHangup = true;
     TTYVTDisallocate = true;
   };
-
 }

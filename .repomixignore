@@ -5,6 +5,7 @@ flake.lock
 result
 result-*
 .direnv/
+*.svg
 
 # --- 秘密情報 ---
 # 暗号化ファイルや鍵によるトークン浪費・Secretlint誤検知を防ぐ

@@ -1,58 +1,33 @@
+# flake.nix
 {
-  description = "flake";
+  description = "NixOS configuration flake";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
-    nixpkgs-2411.url = "github:nixos/nixpkgs/nixos-24.11";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager-stable = {
-      url = "github:nix-community/home-manager/release-25.11";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
+
     flake-parts.url = "github:hercules-ci/flake-parts";
-    hyprland.url = "github:hyprwm/Hyprland";
-    hyprland-plugins = {
-      url = "github:hyprwm/hyprland-plugins";
-      inputs.hyprland.follows = "hyprland";
-    };
-    hyprspace = {
-      url = "github:KZDKM/Hyprspace";
-      inputs.hyprland.follows = "hyprland";
-    };
-    hyprsplit = {
-      url = "github:shezdy/hyprsplit";
-      inputs.hyprland.follows = "hyprland";
-    };
-    nixvim = {
-      url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     stylix.url = "github:danth/stylix";
-    stylix-stable.url = "github:danth/stylix/release-25.11";
-    niri.url = "github:sodiboo/niri-flake";
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    zen-browser = {
-      url = "github:0xc000022070/zen-browser-flake/beta";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
     playit = {
       url = "github:pedorich-n/playit-nixos-module";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     deploy-rs = {
       url = "github:serokell/deploy-rs";
@@ -67,19 +42,16 @@
   outputs =
     inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } (
-      { self, inputs, ... }:
+      { self, ... }:
       {
         imports = [
           inputs.treefmt-nix.flakeModule
         ];
 
-        systems = [
-          "x86_64-linux"
-        ];
+        systems = [ "x86_64-linux" ];
 
         perSystem =
           {
-            config,
             pkgs,
             system,
             ...
@@ -108,8 +80,7 @@
 
         flake = {
           nixosConfigurations = {
-
-            # ---------- Lifebook Configuration ----------
+            # ---------- Lifebook Configuration (unstable) ----------
             lifebook = inputs.nixpkgs.lib.nixosSystem {
               specialArgs = { inherit inputs; };
               modules = [
@@ -124,19 +95,13 @@
                     useGlobalPkgs = true;
                     useUserPackages = true;
                     extraSpecialArgs = { inherit inputs; };
-                    users.ya = {
-                      imports = [
-                        ./home/ya/lifebook.nix
-                        inputs.nixvim.homeModules.nixvim
-                        ./modules/home-manager/tui/nixvim.nix
-                      ];
-                    };
+                    users.ya = ./home/ya/lifebook.nix;
                   };
                 }
               ];
             };
 
-            # ---------- Trigkey Configuration ----------
+            # ---------- Trigkey Configuration (stable 26.11) ----------
             trigkey = inputs.nixpkgs-stable.lib.nixosSystem {
               specialArgs = { inherit inputs; };
               modules = [
@@ -144,23 +109,8 @@
                 ./hosts/trigkey
                 inputs.home-manager-stable.nixosModules.default
                 inputs.agenix.nixosModules.default
-                inputs.stylix-stable.nixosModules.stylix
                 inputs.playit.nixosModules.default
                 inputs.nix-index-database.nixosModules.nix-index
-                ./modules/nixos/services/uptime-kuma.nix
-                ./modules/nixos/services/reading.nix
-                (
-                  { pkgs, ... }:
-                  {
-                    nixpkgs.overlays = [
-                      (final: prev: {
-                        navidrome = inputs.nixpkgs-2411.legacyPackages.${prev.stdenv.hostPlatform.system}.navidrome;
-                      })
-                    ];
-                  }
-                )
-                ./modules/nixos/services/navidrome.nix
-                ./modules/nixos/services/samba.nix
                 {
                   home-manager = {
                     useGlobalPkgs = true;
@@ -172,6 +122,7 @@
               ];
             };
           };
+
           deploy.nodes.trigkey = {
             hostname = "ya";
             fastConnection = true;
