@@ -56,6 +56,8 @@ in
       hl.bind(mainMod .. " + SHIFT + P", function()
         hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
       end)
+      hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("${pkgs.equibop}/bin/equibop"))
+      hl.bind(mainMod .. " + ALT + Print", hl.dsp.exec_cmd("record-screen"))
 
       -- Focus
       hl.bind(mainMod .. " + left", hl.dsp.focus({ direction = "left" }))

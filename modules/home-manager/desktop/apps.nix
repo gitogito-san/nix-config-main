@@ -4,7 +4,7 @@
   home.packages = [
     pkgs.firefox
     pkgs.google-chrome
-    pkgs.discord
+    pkgs.equibop
     pkgs.spotify
     pkgs.vial
   ];

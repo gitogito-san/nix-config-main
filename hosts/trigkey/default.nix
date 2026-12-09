@@ -19,7 +19,7 @@
   networking.hostName = "trigkey";
 
   # 新規サーバー準備までオフ
-  myOS.services.minecraft.enable = false;
+  myOS.services.minecraft.enable = true;
 
   services.getty.autologinUser = "ya";
   environment.systemPackages = [ ];

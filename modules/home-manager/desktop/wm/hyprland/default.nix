@@ -56,6 +56,22 @@ let
       echo "󰁹 $CAP%"
     fi
   '';
+
+  # 画面録画スクリプト（SUPER + ALT + Print でトグル）
+  recordScreen = pkgs.writeShellScriptBin "record-screen" ''
+    if pkill -x wl-screenrec; then
+      ${pkgs.libnotify}/bin/notify-send "画面録画" "録画を停止・保存しました" -i video-x-generic
+      exit 0
+    fi
+
+    mkdir -p "$HOME/Videos"
+    FILENAME="$HOME/Videos/record-$(date +%Y-%m-%d_%H-%M-%S).mp4"
+    GEOMETRY=$(${pkgs.slurp}/bin/slurp)
+    if [ -z "$GEOMETRY" ]; then exit 0; fi
+
+    ${pkgs.libnotify}/bin/notify-send "画面録画" "録画を開始しました（もう一度押して停止）" -i media-record
+    ${pkgs.wl-screenrec}/bin/wl-screenrec -g "$GEOMETRY" -f "$FILENAME"
+  '';
 in
 {
   imports = [
@@ -87,8 +103,12 @@ in
     pkgs.wireplumber
     pkgs.playerctl
 
+    pkgs.hyprpolkitagent
+    pkgs.wl-screenrec
+
     toggleTerm
     webSearch
+    recordScreen
   ];
 
   programs.foot = {
@@ -257,6 +277,7 @@ in
         hl.exec_cmd("mkdir -p $HOME/Pictures/Screenshots")
         hl.exec_cmd("${wlPaste} --type text --watch ${cliphist} store")
         hl.exec_cmd("${wlPaste} --type image --watch ${cliphist} store")
+        hl.exec_cmd("systemctl --user start hyprpolkitagent || ${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent")
       end)
     '';
   };

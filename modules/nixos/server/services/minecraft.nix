@@ -1,3 +1,4 @@
+# modules/nixos/server/services/minecraft.nix
 { config, lib, ... }:
 let
   cfg = config.myOS.services.minecraft;
@@ -7,23 +8,30 @@ in
 
   config = lib.mkIf cfg.enable {
     virtualisation.oci-containers.containers."minecraft-server" = {
-      image = "itzg/minecraft-server:java21";
-      autoStart = false;
-      ports = [ "25565:25565" ];
+      image = "itzg/minecraft-server:java17";
+      autoStart = true;
+      ports = [
+        "25565:25565"
+      ];
       environment = {
         EULA = "TRUE";
+        TYPE = "CURSEFORGE";
+        CF_SLUG = "enigmatica9"; # Enigmatica 9 を自動取得
+        MEMORY = "8G"; # N100に余裕を持たせるなら 8G または 10G
         TZ = "Asia/Tokyo";
-        MEMORY = "8G";
-        # TODO: 新しい Mod パックに合わせて TYPE / VERSION 等を設定
+        ENABLE_WHITELIST = "TRUE";
+        ENFORCE_WHITELIST = "TRUE";
+        WHITELIST = "ak_chan"; # あなたのMC ID
+        OPS = "ak_chan";
+        MAX_PLAYERS = "4";
+        VIEW_DISTANCE = "8"; # Modパックの負荷軽減に最適
       };
       volumes = [
-        "/home/ya/docker/minecraft:/data"
+        "/home/ya/docker/minecraft-enigmatica9:/data"
       ];
     };
 
-    networking.firewall = {
-      allowedTCPPorts = [ 25565 ];
-      allowedUDPPorts = [ 25565 ];
-    };
+    networking.firewall.allowedTCPPorts = [ 25565 ];
+    networking.firewall.allowedUDPPorts = [ 25565 ];
   };
 }
