@@ -21,16 +21,32 @@
   # strongSwan 6系で IKEv1（古いVPN）を有効化するための設定
   environment.etc."strongswan.conf".text = ''
     charon {
-      # IKEv1 プラグインを確実にロードする
       load_modular = yes
+      # プラグインが不足して弾かれないよう、主要な暗号・認証モジュールを強制読み込み
       plugins {
         include strongswan.d/charon/*.conf
+        aes {
+          load = yes
+        }
+        sha1 {
+          load = yes
+        }
+        sha2 {
+          load = yes
+        }
+        hmac {
+          load = yes
+        }
+        nonce {
+          load = yes
+        }
+        xauth {
+          load = yes
+        }
+        addrblock {
+          load = yes
+        }
       }
-    }
-
-    # グローバル設定で IKEv1 のフォールバックを許可
-    config {
-      strictrenewal = no
     }
   '';
 
