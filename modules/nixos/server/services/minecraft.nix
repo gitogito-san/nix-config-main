@@ -15,8 +15,9 @@ in
       ];
       environment = {
         EULA = "TRUE";
-        TYPE = "CURSEFORGE";
+        TYPE = "AUTO_CURSEFORGE";
         CF_SLUG = "enigmatica9"; # Enigmatica 9 を自動取得
+        VERSION = "1.19.2";
         MEMORY = "8G"; # N100に余裕を持たせるなら 8G または 10G
         TZ = "Asia/Tokyo";
         ENABLE_WHITELIST = "TRUE";
