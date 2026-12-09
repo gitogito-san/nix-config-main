@@ -19,6 +19,7 @@ let
 in
 {
   home.pointerCursor = {
+    enable = true;
     package = hackedCustomCursor;
     name = "Hacked-Black";
     size = 28;
@@ -27,13 +28,21 @@ in
   };
   gtk = { };
 
-  wayland.windowManager.hyprland.settings = {
-    env = [
-      "XCURSOR_THEME,Hacked-Black"
-      "XCURSOR_SIZE,28"
-      "HYPRCURSOR_THEME,Hacked-Black"
-      "HYPRCURSOR_SIZE,28"
-      "WLR_NO_HARDWARE_CURSORS,1"
-    ];
-  };
+  wayland.windowManager.hyprland.extraConfig = ''
+    hl.env("XCURSOR_THEME", "Hacked-Black")
+    hl.env("XCURSOR_SIZE", "28")
+    hl.env("HYPRCURSOR_THEME", "Hacked-Black")
+    hl.env("HYPRCURSOR_SIZE", "28")
+    hl.env("WLR_NO_HARDWARE_CURSORS", "1")
+  '';
+
+  # wayland.windowManager.hyprland.settings = {
+  #   env = [
+  #     "XCURSOR_THEME,Hacked-Black"
+  #     "XCURSOR_SIZE,28"
+  #     "HYPRCURSOR_THEME,Hacked-Black"
+  #     "HYPRCURSOR_SIZE,28"
+  #     "WLR_NO_HARDWARE_CURSORS,1"
+  #   ];
+  # };
 }
