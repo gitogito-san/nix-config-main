@@ -9,12 +9,16 @@ let
   ];
 in
 {
-  "./copilot-api-key.age".publicKeys = [
+  "copilot-api-key.age".publicKeys = [
     ya
   ]
   ++ allSystems;
-  "./gemini-api-key.age".publicKeys = [
+  "gemini-api-key.age".publicKeys = [
     ya
   ]
   ++ allSystems;
+  "beszel-agent.age".publicKeys = [
+    ya
+    trigkey
+  ];
 }

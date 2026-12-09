@@ -39,7 +39,10 @@ _:
         format = "($all_status$ahead_behind )";
       };
 
-      hostname.disabled = true;
+      hostname = {
+        ssh_only = true;
+        format = "[$hostname](bold red) ";
+      };
       username.disabled = true;
     };
   };
