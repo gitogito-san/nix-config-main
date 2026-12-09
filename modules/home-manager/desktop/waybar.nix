@@ -30,7 +30,7 @@ in
         ];
         modules-right = [
           "idle_inhibitor"
-          "wireplumber"
+          "pulseaudio"
           "backlight"
           "battery"
           "custom/notification"
@@ -66,16 +66,19 @@ in
         };
 
         # --- 音量（講義中の爆音防止） ---
-        "wireplumber" = {
+        "pulseaudio" = {
           format = "{icon} {volume}%";
           format-muted = "󰝟 Muted";
           on-click = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           on-click-right = "${pkgs.pavucontrol}/bin/pavucontrol";
-          format-icons = [
-            ""
-            ""
-            ""
-          ];
+          scroll-step = 5;
+          format-icons = {
+            default = [
+              ""
+              ""
+              ""
+            ];
+          };
         };
 
         # --- 画面輝度（省電力の要：intervalを消してイベント駆動化） ---
@@ -210,7 +213,7 @@ in
 
       /* 右側の各モジュール（それぞれ小さなピルにする） */
       #idle_inhibitor,
-      #wireplumber,
+      #pulseaudio,
       #backlight,
       #battery,
       #custom-notification,
@@ -224,7 +227,7 @@ in
       }
 
       /* ミュート時の警告感 */
-      #wireplumber.muted {
+      #pulseaudio.muted {
         color: @base08;
       }
 

@@ -6,7 +6,9 @@ _:
 
     shellAbbrs = {
       del = "clear";
-      update-local = "pushd ~/nix-config && git pull && sudo nixos-rebuild switch --flake . && popd";
+      nos = "nh os switch ~/nix-config";
+      nob = "nh os boot ~/nix-config";
+      update-local = "git -C ~/nix-config pull && nh os switch";
       deploy-server = "deploy .#trigkey";
       ssh-sol = "autossh -M 0 sol";
       ssh-ced = "autossh -M 0 ced";

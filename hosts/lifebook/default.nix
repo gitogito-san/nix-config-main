@@ -15,6 +15,7 @@
     ../../modules/nixos/gaming/steam.nix
     ../../modules/nixos/hardware/keyboards.nix
     ../../modules/nixos/hardware/power-management.nix
+    ../../modules/nixos/hardware/fujitsu-mic.nix
   ];
 
   networking.hostName = "lifebook";

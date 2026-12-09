@@ -1,3 +1,5 @@
+{ ... }:
+
 {
   wayland.windowManager.hyprland.extraLuaFiles.rules = {
     autoLoad = true;
@@ -39,11 +41,17 @@
         hl.device({ name = dev, kb_layout = "us" })
       end
 
-      -- Window rules
+      -- Window rules: ユーティリティ & ダイアログは中央に float
       for _, cls in ipairs({
         "^(org.pulseaudio.pavucontrol)$",
         "^(xdg-desktop-portal-gtk)$",
         "^(.blueman-manager-wrapped)$",
+        "^(nm-connection-editor)$",
+        "^(nwg-displays)$",
+        "^(zenity)$",
+        "^(gcr-prompter)$",
+        "^(org.gnome.seahorse.Application)$",
+        "^(imv)$",
       }) do
         hl.window_rule({
           match = { class = cls },
@@ -52,6 +60,35 @@
         })
       end
 
+      -- Thunar の進捗・リネームダイアログ
+      hl.window_rule({
+        match = { class = "^(thunar)$", title = "^(ファイル操作の進行状況|File Operation Progress|名前の変更|Rename.*)$" },
+        float = true,
+        center = true,
+      })
+
+      -- ファイル選択 / 保存ダイアログ
+      hl.window_rule({
+        match = { title = "^(Open File|Save As|Select File|ファイルを開く|名前を付けて保存|フォルダーの選択).*$" },
+        float = true,
+        center = true,
+        size = "60% 70%",
+      })
+
+      -- Firefox のピクチャーインピクチャー (全ワークスペース追従)
+      hl.window_rule({
+        match = { class = "^(firefox)$", title = "^(Picture-in-Picture|ピクチャーインピクチャー)$" },
+        float = true,
+        pin = true,
+      })
+
+      -- Steam のサブウィンドウ
+      hl.window_rule({
+        match = { class = "^(steam)$", title = "^(Friends List|Steam Settings|フレンドリスト|設定)$" },
+        float = true,
+      })
+
+      -- Scratchpad
       hl.window_rule({
         match = { class = "^(scratchpad)$" },
         float = true,

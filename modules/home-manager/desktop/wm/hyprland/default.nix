@@ -103,8 +103,8 @@ in
         {
           monitor = "";
           path = "screenshot";
-          blur_passes = 3;
-          blur_size = 8;
+          blur_passes = 1;
+          blur_size = 4;
         }
       ];
       label = lib.mkForce [
