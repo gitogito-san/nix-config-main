@@ -8,7 +8,7 @@ in
 
   config = lib.mkIf cfg.enable {
     virtualisation.oci-containers.containers."minecraft-server" = {
-      image = "itzg/minecraft-server:java17";
+      image = "docker.io/itzg/minecraft-server:java17";
       autoStart = true;
       ports = [
         "25565:25565"
