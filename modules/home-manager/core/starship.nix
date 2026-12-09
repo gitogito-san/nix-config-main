@@ -1,4 +1,4 @@
-_:
+{ ... }:
 
 {
   programs.starship = {
@@ -10,11 +10,18 @@ _:
       format = ''
           $fill
         $character'';
-      right_format = "$directory$git_branch$git_status";
+      right_format = "$hostname$directory$git_branch$git_status";
 
       fill = {
         symbol = "─";
         style = "bold";
+      };
+
+      hostname = {
+        ssh_only = true;
+        ssh_symbol = "󰣀 ";
+        style = "bold red";
+        format = "[$ssh_symbol$hostname]($style) ";
       };
 
       directory = {
@@ -39,10 +46,6 @@ _:
         format = "($all_status$ahead_behind )";
       };
 
-      hostname = {
-        ssh_only = true;
-        format = "[$hostname](bold red) ";
-      };
       username.disabled = true;
     };
   };
