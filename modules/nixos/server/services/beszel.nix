@@ -12,8 +12,10 @@
     environment = {
       PORT = "45876";
     };
-    environmentFile = config.age.secrets.beszelAgentEnv.path;
   };
+
+  systemd.services.beszel-agent.serviceConfig.EnvironmentFile =
+    config.age.secrets.beszelAgentEnv.path;
 
   networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 8090 ];
 }
