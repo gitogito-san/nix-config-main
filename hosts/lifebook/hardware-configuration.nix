@@ -25,22 +25,22 @@
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/c7ef3f4b-929a-4a3c-9128-80f534373b52";
+    device = "/dev/disk/by-uuid/0a57f521-5734-40da-ab84-d946623345bb";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/F200-3F29";
+    device = "/dev/disk/by-uuid/9283-84A8";
     fsType = "vfat";
     options = [
-      "fmask=0077"
-      "dmask=0077"
+      "fmask=0022"
+      "dmask=0022"
+      "noauto"
+      "x-systemd.automount"
     ];
   };
 
-  swapDevices = [
-    { device = "/dev/disk/by-uuid/7bceb1ba-8c7c-4afa-a172-da2a029f7da3"; }
-  ];
+  swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
