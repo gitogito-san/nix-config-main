@@ -35,7 +35,7 @@
 
   boot.kernelParams = [
     "amd_pstate=active"
-    "resume=UUID=7bceb1ba-8c7c-4afa-a172-da2a029f7da3"
+    #    "resume=UUID=7bceb1ba-8c7c-4afa-a172-da2a029f7da3"
     "nmi_watchdog=0"
   ];
 
@@ -48,9 +48,9 @@
   hardware.enableRedistributableFirmware = true;
 
   swapDevices = [
-    {
-      device = "/dev/disk/by-uuid/7bceb1ba-8c7c-4afa-a172-da2a029f7da3";
-    }
+    #   {
+    #     device = "/dev/disk/by-uuid/7bceb1ba-8c7c-4afa-a172-da2a029f7da3";
+    #   }
   ];
 
   hardware.enableAllFirmware = true;
@@ -71,16 +71,16 @@
     pkgs.swayidle
   ];
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/F200-3F29";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-      "noauto"
-      "x-systemd.automount"
-    ];
-  };
+  # fileSystems."/boot" = {
+  #   device = "/dev/disk/by-uuid/F200-3F29";
+  #   fsType = "vfat";
+  #   options = [
+  #     "fmask=0077"
+  #     "dmask=0077"
+  #     "noauto"
+  #     "x-systemd.automount"
+  #   ];
+  # };
 
   powerManagement.enable = true;
 
