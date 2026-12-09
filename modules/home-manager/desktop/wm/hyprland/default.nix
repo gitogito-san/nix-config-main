@@ -277,7 +277,6 @@ in
         hl.exec_cmd("mkdir -p $HOME/Pictures/Screenshots")
         hl.exec_cmd("${wlPaste} --type text --watch ${cliphist} store")
         hl.exec_cmd("${wlPaste} --type image --watch ${cliphist} store")
-        hl.exec_cmd("systemctl --user start hyprpolkitagent || ${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent")
       end)
     '';
   };
