@@ -1,0 +1,27 @@
+
+# --- Nix / ビルド関連 ---
+# 巨大JSONでトークンを大量消費するため除外（input一覧は flake.nix で分かる）
+flake.lock
+result
+result-*
+.direnv/
+
+# --- 秘密情報 ---
+# 暗号化ファイルや鍵によるトークン浪費・Secretlint誤検知を防ぐ
+secrets/
+# ※もし secrets/ 内に暗号化されていない定義ファイル(例: secrets.nix)があり
+#   構成解析に含めたい場合は、上の行を消して中身を個別指定するか以下のように例外指定します
+# secrets/**
+# !secrets/secrets.nix
+
+# --- Aider のキャッシュ・履歴 ---
+# 履歴やタグキャッシュはノイズになるため除外（CONVENTIONS.md は残す！）
+.aider.tags.cache.v4/
+.aider.chat.history.md
+.aider.input.history
+.aiderignore
+.aider.conf.yml
+
+# --- Repomix 自身の出力・設定 ---
+repomix-output.*
+.repomixignore
