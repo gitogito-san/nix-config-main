@@ -22,9 +22,9 @@ in
         TZ = "Asia/Tokyo";
         ENABLE_WHITELIST = "TRUE";
         ENFORCE_WHITELIST = "TRUE";
-        WHITELIST = "ak_chan"; # あなたのMC ID
+        WHITELIST = "ak_chan,jun_aorta"; # あなたのMC ID
         OPS = "ak_chan";
-        MAX_PLAYERS = "4";
+        MAX_PLAYERS = "2";
         VIEW_DISTANCE = "8"; # Modパックの負荷軽減に最適
       };
       volumes = [

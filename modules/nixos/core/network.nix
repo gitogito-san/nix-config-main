@@ -1,23 +1,14 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 
 let
-  # 正常に動いていた時期（25.11）の nixpkgs を固定で読み込む
-  oldPkgs =
-    import
-      (fetchTarball {
-        url = "https://github.com/NixOS/nixpkgs/archive/refs/tags/25.11.tar.gz";
-        # （※もしハッシュエラーが出たら指示に従って書き換えてください）
-      })
-      {
-        system = pkgs.stdenv.hostPlatform.system;
-      };
+  oldPkgs = inputs.nixpkgs-2511.legacyPackages.${pkgs.stdenv.hostPlatform.system};
 in
 {
   networking.networkmanager = {
     enable = true;
     plugins = [
-      pkgs.networkmanager-l2tp
-      oldPkgs.networkmanager-strongswan # 25.11 版のプラグイン
+      oldPkgs.networkmanager-l2tp
+      oldPkgs.networkmanager-strongswan
     ];
   };
 
@@ -25,10 +16,13 @@ in
   services.xl2tpd.enable = true;
 
   environment.systemPackages = [
-    oldPkgs.strongswan # 25.11 版の安定した strongswan 本体
+    oldPkgs.strongswan
     pkgs.xl2tpd
     pkgs.ethtool
   ];
+
+  # NetworkManager-l2tp が参照する ipsec コマンドを古い方にエイリアス / パス通し
+  environment.sessionVariables.IPSEC = "${oldPkgs.strongswan}/bin/ipsec";
 
   environment.etc."strongswan.conf".text = "";
 
