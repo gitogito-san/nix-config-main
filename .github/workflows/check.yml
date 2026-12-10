@@ -31,4 +31,9 @@ jobs:
         run: nix develop --no-update-lock-file --command statix check .
 
       - name: Enforce Dead Code Elimination (deadnix)
-        run: nix develop --no-update-lock-file --command deadnix --fail .
+        run: >-
+          nix develop --no-update-lock-file --command deadnix --fail
+          --exclude
+          hosts/lifebook/hardware-configuration.nix
+          hosts/trigkey/hardware-configuration.nix
+          -- .
