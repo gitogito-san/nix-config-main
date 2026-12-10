@@ -4,9 +4,9 @@ let
 
   acp6xMachPatched = pkgs.stdenv.mkDerivation {
     pname = "snd-soc-acp6x-mach-fujitsu";
-    version = kernel.version;
 
-    src = kernel.src;
+    inherit (kernel) version src;
+
     nativeBuildInputs = kernel.moduleBuildDependencies;
 
     unpackPhase = ''
