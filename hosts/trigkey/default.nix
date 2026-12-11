@@ -14,12 +14,12 @@
     ../../modules/nixos/server/services/samba.nix
     ../../modules/nixos/server/services/playit.nix
     ../../modules/nixos/server/services/minecraft.nix
+    ../../modules/nixos/server/services/crafty.nix
   ];
 
   networking.hostName = "trigkey";
 
-  # 新規サーバー準備までオフ
-  myOS.services.minecraft.enable = true;
+  myOS.services.minecraft.enable = false;
 
   services.getty.autologinUser = "ya";
   environment.systemPackages = [ ];

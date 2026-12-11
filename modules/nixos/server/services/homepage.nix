@@ -54,6 +54,13 @@
               description = "マイクラサーバー";
             };
           }
+          {
+            "Crafty" = {
+              icon = "sh-crafty-controller";
+              href = "https://100.90.113.106:8443/";
+              description = "MinecraftサーバーWeGUIコントロールパネル";
+            };
+          }
         ];
       }
       {

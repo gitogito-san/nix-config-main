@@ -13,7 +13,9 @@ _:
       ssh-sol = "autossh -M 0 sol";
       ssh-ced = "autossh -M 0 ced";
       wake-pc = "wakeonlan FC:9D:05:30:D3:C6";
+      qlcplus5 = "env QT_STYLE_OVERRIDE=Fusion qlcplus5";
     };
+
     functions = {
       ytdl = ''
         yt-dlp \

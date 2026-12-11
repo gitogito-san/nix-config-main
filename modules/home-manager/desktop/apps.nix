@@ -7,6 +7,7 @@
     pkgs.equibop
     pkgs.spotify
     pkgs.vial
+    pkgs.qlcplus
   ];
 
   home.sessionVariables = {
