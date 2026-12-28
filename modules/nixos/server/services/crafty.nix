@@ -1,5 +1,5 @@
 # modules/nixos/server/services/crafty.nix
-{ ... }:
+_:
 
 {
   virtualisation.oci-containers.containers."crafty" = {
