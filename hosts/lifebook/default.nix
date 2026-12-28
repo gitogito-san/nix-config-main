@@ -12,6 +12,7 @@
     ../../modules/nixos/desktop/dm/greetd.nix
     ../../modules/nixos/desktop/fonts.nix
     ../../modules/nixos/desktop/addons/fcitx5.nix
+    ../../modules/nixos/desktop/lighting.nix
     ../../modules/nixos/gaming/steam.nix
     ../../modules/nixos/hardware/keyboards.nix
     ../../modules/nixos/hardware/power-management.nix

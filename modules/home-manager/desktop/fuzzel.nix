@@ -83,5 +83,19 @@ in
       icon = ./icons/ticktick.png;
       categories = [ "Education" ];
     })
+    (pkgs.makeDesktopItem {
+      name = "qlcplus-web";
+      desktopName = "QLC+ Web UI";
+      exec = "env QT_STYLE_OVERRIDE=Fusion qlcplus5 -w";
+      icon = "qlcplus";
+      categories = [ "AudioVideo" ];
+    })
   ];
+
+  xdg.desktopEntries."virt-manager" = {
+    name = "Virt-Manager";
+    exec = "virt-manager";
+    icon = "virt-manager";
+    categories = [ "System" ];
+  };
 }
